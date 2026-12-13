@@ -10,21 +10,24 @@ import { AppId } from '../../types';
 interface NotebookAppProps {
     openApp: (id: AppId, props?: any) => void;
     initialPostId?: string;
+    initialTitle?: string;
 }
 
-export const NotebookApp: React.FC<NotebookAppProps> = ({ openApp, initialPostId }) => {
+export const NotebookApp: React.FC<NotebookAppProps> = ({ openApp, initialPostId, initialTitle }) => {
     const { posts, loading } = usePosts();
     const { projects } = useProjects();
-    const [selectedId, setSelectedId] = useState<string | null>(initialPostId || null);
+    const [selection, setSelectedId] = useState<string | null | undefined>(initialPostId);
 
     React.useEffect(() => {
         if (initialPostId) {
             setSelectedId(initialPostId);
         }
-        // If we have posts but no selection yet (and no specific initialId demanded later), 
-        // we could optionaly default to newest, but let's stick to explicit only.
     }, [initialPostId]);
 
+    // Use the homepage title only before the reader selects a post or returns to the list.
+    const selectedId = selection === undefined && initialTitle
+        ? posts.find(p => p.title.startsWith(initialTitle))?.id
+        : selection;
     const selectedPost = selectedId ? posts.find(p => p.id === selectedId) : null;
 
     if (loading) return <div className="h-full flex items-center justify-center font-hand text-xl">Loading bits...</div>;

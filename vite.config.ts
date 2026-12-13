@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import path from 'path';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -13,8 +14,16 @@ export default defineConfig(({ mode }) => {
         configureServer(server) {
           server.middlewares.use((req, _res, next) => {
             if (req.url && /^\/(os|admin)(\/|\?|$)/.test(req.url)) req.url = '/app.html';
-            else if (req.url === '/' || req.url?.startsWith('/?')) req.url = '/index.html';
+            else if (req.url && /^\/(?:focus\.html)?(?:\?|$)/.test(req.url)) req.url = '/index.html';
             next();
+          });
+        },
+        // Keep existing /focus.html?intro=… preview links on the same template as the homepage.
+        generateBundle() {
+          this.emitFile({
+            type: 'asset',
+            fileName: 'focus.html',
+            source: readFileSync(path.resolve(__dirname, 'public/index.html')),
           });
         },
       },

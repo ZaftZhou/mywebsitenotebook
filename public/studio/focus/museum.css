@@ -1,0 +1,119 @@
+/* Live museum spreads. The dark paper, typography and bottom filmstrip stay in the gallery. */
+.ex-panel.ex-scan {--pbg:#161514!important; --acc:#94513b!important}
+.ex-panel.ex-tour {--pbg:#19100f!important; --acc:#aa4536!important}
+.ex-panel .pn-copy h3 {font-size:min(4.8vw,7.8svh,92px)}
+.ex-panel .pn-ctas {gap:12px 22px}
+.ex-panel .pn-ctas .ex-toggle {border:1px solid #ffffff50; padding:15px 16px}
+.ex-panel .pn-ctas .ex-toggle:hover {border-color:var(--hi)}
+.ex-home {position:relative; height:100%; min-width:0; transform:perspective(1400px) rotateY(calc(var(--d) * -13deg))}
+.exhibit {display:grid; grid-template-rows:minmax(0,1fr) 58px; height:100%; min-width:0; color:var(--white); --trim:#e5c4a4; --split:55%}
+.ex-display {position:relative; isolation:isolate; min-height:0; overflow:hidden; background:#1b1614; container-type:size}
+.ex-display canvas {position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:pan-y; transition:opacity .32s ease}
+.ex-display canvas:active {cursor:grabbing}
+.ex-display canvas:focus-visible {outline-offset:-3px}
+.ex-scan .ex-display {
+  background:radial-gradient(ellipse at 42% 42%,#655649 0%, #413830 36%,#2b2521 66%,#1f1d1b 100%);
+}
+.ex-plinth {position:absolute; left:23%; right:23%; bottom:5%; height:13%; background:radial-gradient(ellipse closest-side,#0c0806a3,transparent)}
+.ex-tour .ex-plinth {display:none}
+.ex-tour .ex-display::after {content:""; position:absolute; inset:0; background:linear-gradient(180deg,#0d070592,transparent 30%,transparent 73%,#08040270); pointer-events:none}
+.ex-scan .ex-display::after {content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 1px #fff1; pointer-events:none}
+.exhibit button,.ex-instruction,.ex-caption small,.ex-caption span,.ex-status,.ex-compass {
+  text-transform:uppercase; font:700 10px/1.3 var(--mono); letter-spacing:.085em;
+}
+.exhibit button {border:0; background:none; color:inherit; padding:0; display:inline-flex; align-items:center; justify-content:center; cursor:pointer}
+.exhibit svg {height:19px; width:19px; display:block; flex:none}
+.exhibit button:disabled {opacity:.33; cursor:default}
+.exhibit button:enabled:hover {color:var(--trim)}
+.ex-head,.ex-tools,.ex-modes,.ex-instruction,.ex-compass,.ex-portals,.ex-status,.ex-divider {position:absolute; z-index:1}
+.ex-head {top:clamp(16px,4cqh,32px); left:clamp(18px,4cqw,35px); right:clamp(18px,4cqw,35px); display:flex; justify-content:space-between; align-items:start; pointer-events:none}
+.ex-caption {display:grid; gap:7px; color:#fff9f0; text-shadow:0 1px 5px #22140b75}
+.ex-caption strong {font:600 clamp(18px,3cqw,28px)/1.1 var(--display); letter-spacing:-.035em}
+.ex-caption small {color:var(--trim); letter-spacing:.14em}
+.ex-caption span {font-weight:400; font-size:10px; white-space:pre}
+.ex-head button {pointer-events:auto}
+.ex-tools, .ex-head button,.ex-modes {background:#151312cc; border:1px solid #fff3; backdrop-filter:blur(8px)}
+.ex-head button,.ex-tools button {width:40px; height:40px}
+.ex-head button {border-radius:50%}
+.ex-tools {right:clamp(18px,4cqw,35px); bottom:clamp(18px,4cqh,32px); border-radius:30px; display:flex}
+.ex-tools button+button {position:relative}
+.ex-tools button+button::before {content:""; position:absolute; left:0; height:12px; width:1px; background:#fff3}
+.ex-instruction {left:4cqw; bottom:calc(clamp(18px,4cqh,32px) + 10px); display:flex; align-items:center; gap:10px; pointer-events:none; text-shadow:0 2px 6px #000}
+.ex-instruction svg {width:23px}
+.ex-modes {left:4cqw; bottom:clamp(18px,4cqh,32px); border-radius:25px; padding:3px; display:flex}
+.ex-modes button {height:34px; padding:0 15px; border-radius:20px; font-size:10px}
+.ex-modes button[aria-pressed=true],.ex-modes button[aria-pressed=true]:hover {background:#f1e8db; color:#1b1815}
+.ex-scan .ex-instruction {bottom:calc(clamp(18px,4cqh,32px) + 55px); opacity:.72}
+.ex-divider {inset:0; pointer-events:none}
+.ex-divider input {position:absolute; top:0; left:-21px; width:calc(100% + 42px); height:100%; appearance:none; background:none; margin:0; pointer-events:none; touch-action:none}
+.ex-divider input::-webkit-slider-thumb {appearance:none; width:42px; height:100cqh; cursor:ew-resize; pointer-events:auto; background:none}
+.ex-divider input::-moz-range-thumb {width:42px; height:100cqh; cursor:ew-resize; pointer-events:auto; background:none; border:none}
+.ex-divider i {position:absolute; left:clamp(17px,var(--split),100% - 17px); transform:translate(-50%,-50%); top:65%; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#fffaf0; color:#241f19; box-shadow:0 4px 14px #0005}
+.ex-divider::before {content:""; position:absolute; top:0; bottom:0; left:var(--split); width:1px; background:#fff9e6aa; box-shadow:0 0 6px #362b20a8}
+.ex-divider:focus-within i {outline:3px solid var(--purple)}
+.ex-divider input:focus {outline:0}
+.ex-status {left:50%; top:50%; translate:-50% -50%; border-radius:22px; padding:10px 15px; background:#161515b3; opacity:0; pointer-events:none}
+.ex-loading .ex-status {opacity:1}
+.ex-loading canvas {opacity:.28}
+.ex-loading :is(.ex-divider,.ex-portals) {visibility:hidden}
+.ex-footer {display:flex; align-items:stretch; justify-content:space-between; gap:1.5cqw; border-bottom:1px solid #fff3}
+.ex-footer button {color:#b4aaa1; padding-inline:4px; white-space:nowrap; gap:10px}
+.ex-footer small {font-size:10px; color:#b29c88; font-weight:400}
+.ex-footer .ex-choice {flex:1; position:relative}
+.ex-footer .ex-choice[aria-pressed=true] {color:white}
+.ex-footer .ex-choice[aria-pressed=true] small {color:var(--trim)}
+.ex-footer .ex-choice::after {content:""; position:absolute; bottom:-1px; height:2px; left:0; right:0; background:var(--trim); transform:scaleX(0); transition:transform .28s var(--out)}
+.ex-footer .ex-choice[aria-pressed=true]::after {transform:scaleX(1)}
+.ex-compass {right:4cqw; top:calc(clamp(16px,4cqh,32px) + 54px); width:40px; height:40px; display:grid; place-items:center; border-radius:50%; background:#15131266; font-size:9px; pointer-events:none}
+.ex-compass i {position:absolute; inset:0; border-radius:50%; border:1px solid #fff6}
+.ex-compass i::after {content:""; position:absolute; width:0; height:0; border-inline:3px solid transparent; border-bottom:7px solid #fff; top:-4px; left:calc(50% - 3px)}
+.ex-portals {inset:0; pointer-events:none}
+.ex-portals button {position:absolute; transform:translate(-50%,-50%); border:1px solid #fff9; background:#1e161370; color:white; border-radius:50%; width:43px; height:43px; box-shadow:0 0 0 6px #fffae71f; backdrop-filter:blur(6px); pointer-events:auto; transition:background .25s}
+.ex-portals button:hover {background:#191615d0}
+.ex-portals span {position:absolute; top:calc(100% + 11px); padding:3px 8px; border-radius:10px; background:#160e0994; white-space:nowrap}
+.ex-immersive {margin:0; inset:0; padding:0; border:0; width:100%; max-width:none; height:100dvh; max-height:none; background:#151312; color:var(--white); overflow:hidden}
+.ex-immersive::backdrop {background:#151312}
+.ex-immersive .ex-footer {margin:auto; width:min(94%,760px); height:100%; border:0}
+.ex-immersive canvas {touch-action:none}
+@media(min-width:821px) and (max-width:1120px) {
+  .ex-panel .pn-copy h3 {font-size:4.7vw}
+  .ex-panel .pn-ctas {gap:10px 14px}
+  .ex-panel .pn-ctas .cta {font-size:9px; letter-spacing:.065em; padding-inline:10px}
+  .ex-panel .pn-ctas a {padding-inline:0}
+}
+@media(min-width:821px) and (max-height:680px), (min-width:821px) and (prefers-reduced-motion:reduce) {
+  .ex-home {height:clamp(460px,48vw,740px)}
+}
+@media(max-width:820px) {
+  .ex-panel .pn-copy h3 {font-size:min(9vw,66px)}
+  .ex-home {order:-1; height:clamp(345px,56svh,620px)}
+  .ex-panel .pn-ctas {gap:12px}
+  .ex-panel .pn-ctas .cta {font-size:9px}
+  .ex-panel .pn-ctas a {order:3}
+  .exhibit {grid-template-rows:minmax(0,1fr) 48px}
+  .ex-footer {gap:5px}
+  .ex-footer button {font-size:9px}
+  .ex-footer small {display:none}
+  .ex-panel .pn-viewer {height:min(110vw,53svh,520px)}
+}
+@container (max-width:540px) {
+  .ex-caption {gap:5px}
+  .ex-caption strong {font-size:16px}
+  .ex-caption small,.ex-caption span,.ex-instruction {font-size:9px}
+  .ex-tools {right:12px; bottom:12px}
+  .ex-tools button {width:33px; height:33px}
+  .ex-head {top:14px; left:14px; right:12px}
+  .ex-head button {width:35px; height:35px}
+  .ex-compass {right:12px; top:61px; width:35px; height:35px}
+  .ex-instruction {bottom:20px; left:14px}
+  .ex-scan .ex-instruction {display:none}
+  .ex-modes {left:12px; bottom:12px}
+  .ex-modes button {padding:0 9px; font-size:9px; height:27px}
+}
+@container (max-width:340px) {
+  .ex-modes button {padding:0 6px; font-size:8px}
+  .ex-tools button {width:29px; height:30px}
+  .ex-modes {padding:2px}
+  .ex-tools {right:7px}
+  .ex-modes {left:7px}
+}

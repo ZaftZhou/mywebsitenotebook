@@ -59,7 +59,9 @@ const App: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    openApp('welcome');
+    const note = new URLSearchParams(window.location.search).get('notebook');
+    if (note === null) openApp('welcome');
+    else openApp('notebook', { initialTitle: note });
     const timer = setTimeout(() => setShowTip(false), 8000);
     return () => clearTimeout(timer);
   }, []);
